@@ -21,3 +21,11 @@ Sửa `config.json`: mỗi tuyến là 1 mục `name` + `url`. Lấy `url` bằn
 - Máy phải bật, không sleep, và đang đăng nhập Windows (để hiện thông báo).
 - Chỉ chạy trên Windows.
 - Không nên để 2 máy cùng chạy nếu không cần, tránh gọi trang quá dày.
+
+## Chạy trên cloud (GitHub Actions)
+Repo: https://github.com/ntthuyha14/futa-bus-watch — workflow `futa-watch` chạy mỗi ~5 phút (GitHub hay trễ 5–15 phút), không cần bật laptop.
+- Tên kênh ntfy nằm trong Secret `NTFY_TOPIC` (Settings → Secrets and variables → Actions), không nằm trong code.
+- Đổi tuyến: sửa `config.json` trên GitHub (bấm biểu tượng bút chì) rồi Commit.
+- Thử thông báo: tab Actions → futa-watch → Run workflow → tick "Chi ban thu thong bao ntfy".
+- Tắt: tab Actions → futa-watch → `...` → Disable workflow.
+- GitHub tự tắt lịch chạy nếu repo không có thay đổi nào trong 60 ngày.
