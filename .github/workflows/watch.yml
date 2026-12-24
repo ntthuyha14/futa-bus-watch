@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"   # GitHub thuong tre 5-15 phut so voi lich
   workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Chi ban thu thong bao ntfy"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,7 +45,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FUTA_STATE: state-cloud.json
           TZ: Asia/Ho_Chi_Minh
-        run: python futa_watch.py
+        run: python futa_watch.py ${{ inputs.test_notify && '--test' || '' }}
 
       - name: Save state (chi khi co thay doi)
         run: |
