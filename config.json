@@ -1,0 +1,14 @@
+{
+  "watches": [
+    {
+      "name": "VỀ: TP.HCM -> An Nhơn 03/02/2027",
+      "url": "https://futabus.vn/dat-ve?fromAreaId=421741fc-2746-7e55-a5a4-eec23c50c986&fromDepartmentId&fromName=TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh&fromTime=02-03-2027&isReturn=false&ticketCount=1&toAreaId=427b5150-7abc-1e36-b14e-ab07d25ddf30&toDepartmentId=11f09e78-0e69-4713-a90c-42964ca74856&toName=An%20Nh%C6%A1n&toTime="
+    },
+    {
+      "name": "ĐI: Quảng Ngãi -> TP.HCM 14/02/2027",
+      "url": "https://futabus.vn/dat-ve?fromAreaId=4d81d9de-5e7e-5623-a2c6-2c3306f59a23&fromDepartmentId&fromName=Qu%E1%BA%A3ng%20Ng%C3%A3i&fromTime=02-14-2027&isReturn=false&ticketCount=1&toAreaId=421741fc-2746-7e55-a5a4-eec23c50c986&toDepartmentId&toName=TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh&toTime="
+    }
+  ],
+  "min_empty_seats": 0,
+  "open_browser_on_found": true
+}
