@@ -1,7 +1,7 @@
 # Cai dat FutaBusWatch tren may Windows moi.
 # Chay: chuot phai setup.ps1 > Run with PowerShell
 #   hoac: powershell -ExecutionPolicy Bypass -File setup.ps1
-param([int]$Minutes = 5)
+param([int]$Minutes = 3)
 $ErrorActionPreference = "Stop"
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
