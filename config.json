@@ -10,5 +10,6 @@
     }
   ],
   "min_empty_seats": 0,
-  "open_browser_on_found": true
+  "open_browser_on_found": true,
+  "repeat_notify": 5
 }

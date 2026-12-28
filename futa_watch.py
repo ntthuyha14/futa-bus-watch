@@ -137,6 +137,7 @@ def main() -> None:
         return
 
     min_seats = int(cfg.get("min_empty_seats", 1))
+    repeat = max(1, int(cfg.get("repeat_notify", 5)))  # so lan bao lai khi chuyen van con
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
     with sync_playwright() as p:
@@ -160,20 +161,27 @@ def main() -> None:
             else:
                 log(f"[{name}] tim thay {len(trips)} chuyen, {len(ok)} chuyen con >= {min_seats} ghe")
 
+            # state[name] = {"sig": [trip ids], "count": so lan da bao cho bo chuyen nay}
             sig = sorted(t["id"] for t in ok)
-            prev = state.get(name, [])
-            if ok and sig != prev:
+            prev = state.get(name) or {}
+            if isinstance(prev, list):  # dinh dang cu
+                prev = {"sig": prev, "count": 1 if prev else 0}
+            count = prev.get("count", 0) if sig == prev.get("sig") else 0
+            if ok and count < repeat:
+                count += 1
                 ok.sort(key=lambda t: str(t["time"]))
                 lines = [f"{t['time']}" + (f" ({t['route']})" if t["route"] else "")
                          + f" {t['seat_type'] or ''} {t['empty']} ghế"
                          + (f" {int(t['price']):,}đ" if t["price"] else "") for t in ok[:4]]
                 more = f" (+{len(ok) - 4} chuyến)" if len(ok) > 4 else ""
-                notify_ntfy(topic, f"FUTA CÓ VÉ: {name}", "\n".join(lines) + more, url)
-                notify(f"FUTA CÓ VÉ: {name}", "\n".join(lines) + more)
-                log(f"[{name}] DA THONG BAO: " + " | ".join(lines))
-                if IS_WIN and cfg.get("open_browser_on_found", True):
+                tag = f" (nhắc lần {count}/{repeat})" if count > 1 else ""
+                title = f"FUTA CÓ VÉ{tag}: {name}"
+                notify_ntfy(topic, title, "\n".join(lines) + more, url)
+                notify(title, "\n".join(lines) + more)
+                log(f"[{name}] DA THONG BAO {count}/{repeat}: " + " | ".join(lines))
+                if count == 1 and IS_WIN and cfg.get("open_browser_on_found", True):
                     webbrowser.open(url)
-            state[name] = sig
+            state[name] = {"sig": sig, "count": count if ok else 0}
         browser.close()
 
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")

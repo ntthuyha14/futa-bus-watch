@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # luon lay ban moi nhat (state-cloud.json moi nhat)
 
       - uses: actions/setup-python@v5
         with:
@@ -54,5 +56,5 @@ jobs:
             git config user.email "futa-watch-bot@users.noreply.github.com"
             git add state-cloud.json
             git commit -m "update state"
-            git push
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 3; done
           fi
