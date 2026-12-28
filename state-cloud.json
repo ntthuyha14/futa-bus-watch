@@ -1,4 +1,10 @@
 {
-  "VỀ: TP.HCM -> An Nhơn 03/02/2027": [],
-  "ĐI: Quảng Ngãi -> TP.HCM 14/02/2027": []
+  "VỀ: TP.HCM -> An Nhơn 03/02/2027": {
+    "sig": [],
+    "count": 0
+  },
+  "ĐI: Quảng Ngãi -> TP.HCM 14/02/2027": {
+    "sig": [],
+    "count": 0
+  }
 }
