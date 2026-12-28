@@ -118,7 +118,9 @@ def check(page, url: str):
             "seat_type": it.get("seatTypeName"),
             "price": it.get("price"),
             "empty": it.get("emptySeatQuantity") or 0,
-            "route": (it.get("route") or {}).get("name"),
+            "route": (lambda r: (f"{r['originHubName']} - {r['destHubName']}"
+                                 if r.get("originHubName") and r.get("destHubName")
+                                 else r.get("name") or ""))(it.get("route") or {}),
         })
     return "open", trips
 
@@ -162,7 +164,8 @@ def main() -> None:
             prev = state.get(name, [])
             if ok and sig != prev:
                 ok.sort(key=lambda t: str(t["time"]))
-                lines = [f"{t['time']} {t['seat_type'] or ''} {t['empty']} ghế"
+                lines = [f"{t['time']}" + (f" ({t['route']})" if t["route"] else "")
+                         + f" {t['seat_type'] or ''} {t['empty']} ghế"
                          + (f" {int(t['price']):,}đ" if t["price"] else "") for t in ok[:4]]
                 more = f" (+{len(ok) - 4} chuyến)" if len(ok) > 4 else ""
                 notify_ntfy(topic, f"FUTA CÓ VÉ: {name}", "\n".join(lines) + more, url)
