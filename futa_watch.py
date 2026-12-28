@@ -137,7 +137,7 @@ def main() -> None:
         return
 
     min_seats = int(cfg.get("min_empty_seats", 1))
-    repeat = max(1, int(cfg.get("repeat_notify", 5)))  # so lan bao lai khi chuyen van con
+    repeat = max(0, int(cfg.get("repeat_notify", 0)))  # so lan bao khi chuyen van con; 0 = moi luot deu bao
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
     with sync_playwright() as p:
@@ -167,18 +167,18 @@ def main() -> None:
             if isinstance(prev, list):  # dinh dang cu
                 prev = {"sig": prev, "count": 1 if prev else 0}
             count = prev.get("count", 0) if sig == prev.get("sig") else 0
-            if ok and count < repeat:
+            if ok and (repeat == 0 or count < repeat):
                 count += 1
                 ok.sort(key=lambda t: str(t["time"]))
                 lines = [f"{t['time']}" + (f" ({t['route']})" if t["route"] else "")
                          + f" {t['seat_type'] or ''} {t['empty']} ghế"
                          + (f" {int(t['price']):,}đ" if t["price"] else "") for t in ok[:4]]
                 more = f" (+{len(ok) - 4} chuyến)" if len(ok) > 4 else ""
-                tag = f" (nhắc lần {count}/{repeat})" if count > 1 else ""
+                tag = (f" (nhắc lần {count}" + (f"/{repeat}" if repeat else "") + ")") if count > 1 else ""
                 title = f"FUTA CÓ VÉ{tag}: {name}"
                 notify_ntfy(topic, title, "\n".join(lines) + more, url)
                 notify(title, "\n".join(lines) + more)
-                log(f"[{name}] DA THONG BAO {count}/{repeat}: " + " | ".join(lines))
+                log(f"[{name}] DA THONG BAO lan {count}: " + " | ".join(lines))
                 if count == 1 and IS_WIN and cfg.get("open_browser_on_found", True):
                     webbrowser.open(url)
             state[name] = {"sig": sig, "count": count if ok else 0}

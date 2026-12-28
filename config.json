@@ -11,5 +11,5 @@
   ],
   "min_empty_seats": 0,
   "open_browser_on_found": true,
-  "repeat_notify": 1
+  "repeat_notify": 0
 }
